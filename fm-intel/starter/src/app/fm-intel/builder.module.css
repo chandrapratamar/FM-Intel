@@ -1,0 +1,38 @@
+.builder { width:min(100%,1160px); margin:0 auto; padding:clamp(14px,2vw,24px); background:var(--fm-surface); border:1px solid var(--fm-line); border-radius:10px; }
+.builder[data-analysis-running] > :not(header, [data-analysis-context], [data-analysis-preview]) { display: none; }
+.analysisPreview { margin-top: 8px; }
+.header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.header h2,.review h3 { font-weight:720; letter-spacing:-.025em; font-size:1.55rem; }
+.builder button { border:1px solid var(--fm-frame); border-radius:7px; padding:8px 13px; }
+.header button,.review button:last-child { background:var(--fm-accent); color:var(--fm-on-accent); border-color:var(--fm-accent); font-weight:700; }
+.header .analyseButton { min-height:42px; font-size:1rem; line-height:1.5; font-weight:740; }
+.builder button:disabled { opacity:.55; cursor:default; }
+.builder button[aria-busy="true"] { opacity: 1; cursor: wait; }
+.actionButtonContent { position: relative; display: grid; place-items: center; }
+.actionButtonContent > span { grid-area: 1 / 1; }
+.actionButtonContent > [data-busy] { visibility: hidden; }
+.actionSpinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: 17px;
+  height: 17px;
+  border: 2px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-radius: 50%;
+  animation: actionSpin .75s linear infinite;
+}
+@keyframes actionSpin { to { transform: rotate(360deg); } }
+@keyframes actionPulse { from { opacity: .45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .actionSpinner { animation: actionPulse 1s ease-in-out infinite alternate; }
+}
+.status,.error { margin-top:12px; color:var(--fm-muted); }
+.status { font-size:.92rem; line-height:1.5; }
+.error { color:var(--fm-error); }
+.phase { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.phase button[aria-pressed="true"] { border-color:var(--fm-accent); color:var(--fm-accent); }
+.review { margin-top:22px; border:1px solid var(--fm-frame); padding:16px; border-radius:8px; }
+.review p,.review .phase { margin-top:8px; }

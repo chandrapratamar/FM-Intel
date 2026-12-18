@@ -1,0 +1,67 @@
+.receipt {
+  --receipt-accent: var(--fm-ok);
+  --receipt-line: #466756;
+  --receipt-fill: #212c27;
+  margin-top: 9px;
+  padding: 7px 9px;
+  border: 1px solid var(--receipt-line);
+  border-inline-start-width: 3px;
+  border-radius: 8px;
+  background: var(--receipt-fill);
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+.receipt[data-status="partial"], .receipt[data-status="unverified"] {
+  --receipt-accent: var(--fm-warning);
+  --receipt-line: #8c7541;
+  --receipt-fill: #302a20;
+}
+.summary { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
+.icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--receipt-line);
+  border-radius: 50%;
+  color: var(--receipt-accent);
+  font-size: .9rem;
+  font-weight: 800;
+}
+.copy { min-width: 0; }
+.heading { display: flex; align-items: baseline; gap: 3px 8px; flex-wrap: wrap; }
+.heading h3 { font-size: .99rem; font-weight: 760; }
+.badge {
+  padding: 0 6px;
+  border: 1px solid var(--receipt-line);
+  border-radius: 4px;
+  color: var(--receipt-accent);
+  font-size: .71rem;
+  font-weight: 710;
+}
+.copy p { color: var(--fm-muted); font-size: .82rem; }
+.copy .message { margin-top: 3px; color: var(--fm-ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; }
+.facts > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; font-size: .82rem; }
+.facts dt { color: var(--fm-muted); }
+.facts dd { font-weight: 680; }
+.tacticChanges {
+  display: grid;
+  gap: 7px;
+  max-height: min(33dvh, 260px);
+  margin-top: 7px;
+  padding-inline-end: 5px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.tacticChanges section { padding: 6px 8px; border: 1px solid var(--receipt-line); border-radius: 5px; }
+.tacticChanges h4 { font-size: .8rem; font-weight: 740; color: var(--fm-muted); }
+.tacticChanges [data-result="failed"] h4 { color: var(--fm-error); }
+.tacticChanges [data-result="applied"] h4 { color: var(--receipt-accent); }
+.tacticChanges li { display: grid; gap: 1px; padding: 4px 0; font-size: .8rem; }
+.tacticChanges li + li { border-top: 1px solid var(--fm-line); }
+.tacticChanges li > div + div { color: var(--fm-muted); }
+.details { margin: 3px 0 0 32px; font-size: .79rem; }
+.details summary { width: fit-content; color: var(--receipt-accent); cursor: pointer; }
+.log { max-height: min(24dvh, 220px); overflow: auto; overscroll-behavior: contain; padding: 4px 3px; }
+.log :is(ul, ol) { padding-inline-start: 17px; }

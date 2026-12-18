@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <FM27Dir Condition="'$(FM27Dir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Football Manager 27</FM27Dir>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="StartupPanel.html" LogicalName="FmIntel.StartupPanel.html" />
+    <EmbeddedResource Include="../../../fm-intel/starter/public/fm-intel-fonts/archivo-latin-wdth-normal.woff2" LogicalName="FmIntel.StartupPanel.woff2" />
+    <EmbeddedResource Include="../../../fm-intel/starter/public/fm-intel-fonts/Archivo-OFL.txt" LogicalName="FmIntel.Archivo-OFL.txt" />
+    <Reference Include="BepInEx.Core" HintPath="$(FM27Dir)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(FM27Dir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" GeneratePathProperty="true" ExcludeAssets="all" />
+    <Reference Include="Microsoft.Web.WebView2.Core" HintPath="$(PkgMicrosoft_Web_WebView2)\lib_manual\netcoreapp3.0\Microsoft.Web.WebView2.Core.dll" />
+    <None Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-x64\native\WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

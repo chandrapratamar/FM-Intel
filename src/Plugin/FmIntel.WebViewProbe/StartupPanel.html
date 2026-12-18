@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FM Intel</title>
+  <style>
+    @font-face {
+      font-family: "FM Intel Archivo";
+      src: url("data:font/woff2;base64,{{FONT}}") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --fm-page: #15171b;
+      --fm-masthead: #101115;
+      --fm-surface: #1d2026;
+      --fm-hover: #282c34;
+      --fm-ink: #eeefe9;
+      --fm-muted: #acb1bb;
+      --fm-accent: #e9ebef;
+      --fm-on-accent: #16181d;
+      --fm-line: #353a44;
+      --fm-frame: #5b626f;
+      --fm-focus: #91b4ff;
+      --fm-error: #ff9a89;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 12px; background: var(--fm-page); color: var(--fm-ink); font: 15px/1.5 "FM Intel Archivo", system-ui, sans-serif; }
+    main { width: min(100%, 450px); border: 1px solid var(--fm-line); border-radius: 9px; overflow: hidden; background: var(--fm-surface); }
+    header { padding: 9px 16px; border-bottom: 2px solid var(--fm-frame); background: var(--fm-masthead); color: var(--fm-accent); font-size: .78rem; font-weight: 780; letter-spacing: .13em; text-transform: uppercase; }
+    .body { padding: 16px; }
+    h1 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.35rem; font-stretch: 88%; font-weight: 810; letter-spacing: -.035em; line-height: 1.2; }
+    .spinner { flex: 0 0 17px; height: 17px; border: 2px solid color-mix(in srgb, currentColor 28%, transparent); border-top-color: currentColor; border-right-color: currentColor; border-radius: 50%; animation: spin .75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    main[data-state="failed"] .spinner { display: none; }
+    main[data-state="failed"] h1 { color: var(--fm-error); }
+    p { margin: 0; color: var(--fm-muted); overflow-wrap: anywhere; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button { border: 1px solid var(--fm-frame); border-radius: 6px; background: transparent; color: inherit; padding: 5px 10px; font: inherit; font-size: .82rem; cursor: pointer; }
+    button:hover { background: var(--fm-hover); }
+    button[data-action="retry"] { background: var(--fm-accent); color: var(--fm-on-accent); border-color: var(--fm-accent); font-weight: 700; }
+    button:focus-visible { outline: 2px solid var(--fm-focus); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main data-state="{{STATE}}" data-token="{{TOKEN}}">
+    <header>FM Intel</header>
+    <div class="body">
+      <div role="status">
+        <h1><span class="spinner" aria-hidden="true"></span>{{TITLE}}</h1>
+        <p>{{MESSAGE}}</p>
+      </div>
+      <nav aria-label="Startup actions">
+        <button type="button" data-action="retry" {{RETRY_VISIBILITY}}>Retry</button>
+        <button type="button" data-action="logs">Open logs</button>
+      </nav>
+    </div>
+  </main>
+  <script>
+    const panel = document.querySelector("main");
+    for (const button of panel.querySelectorAll("button[data-action]")) {
+      button.addEventListener("click", () => window.chrome.webview.postMessage(panel.dataset.token + ":" + button.dataset.action));
+    }
+  </script>
+</body>
+</html>
